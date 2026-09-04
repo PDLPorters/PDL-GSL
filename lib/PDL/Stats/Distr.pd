@@ -2,6 +2,10 @@ use strict;
 use warnings;
 use PDL::Types 'types';
 
+{ no warnings 'once'; # pass info back to Makefile.PL
+$PDL::Core::Dev::EXTRAS{$::PDLMOD}{OBJECT} .= " gslerr\$(OBJ_EXT)";
+}
+
 my $F = [map $_->ppsym, grep !$_->integer && $_->real, types()];
 
 pp_addpm({At=>'Top'}, <<'EOD');
@@ -55,6 +59,7 @@ pp_addhdr('
 #include <math.h>
 #include <gsl/gsl_sf_gamma.h>
 #include <gsl/gsl_math.h>
+#include "gslerr.h"
 ');
 
 pp_def('mme_beta',
@@ -787,5 +792,7 @@ All rights reserved. There is no warranty. You are allowed to redistribute this 
 =cut
 
 EOD
+
+pp_add_boot("gsl_set_error_handler(pdl_gsl_handler);\n");
 
 pp_done();

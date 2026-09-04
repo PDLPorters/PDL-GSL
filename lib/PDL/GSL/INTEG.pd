@@ -2,7 +2,7 @@ use strict;
 use warnings;
 
 { no warnings 'once'; # pass info back to Makefile.PL
-$PDL::Core::Dev::EXTRAS{$::PDLMOD}{OBJECT} .= join '', map " $::PDLBASE-$_\$(OBJ_EXT)", qw(FUNC);
+$PDL::Core::Dev::EXTRAS{$::PDLMOD}{OBJECT} .= join '', " gslerr\$(OBJ_EXT)", map " $::PDLBASE-$_\$(OBJ_EXT)", qw(FUNC);
 }
 
 pp_bless('PDL::GSL::INTEG');
@@ -144,7 +144,7 @@ pp_addhdr('
 #include <math.h>
 #include <gsl/gsl_math.h>
 #include <gsl/gsl_integration.h>
-#include <gsl/gsl_errno.h>
+#include "gslerr.h"
 
 double FUNC(double x,void * p);
 void set_funname(SV *fn);
@@ -949,5 +949,6 @@ dec_func();
 }
 ');
 
+pp_add_boot("gsl_set_error_handler(pdl_gsl_handler);\n");
 
 pp_done();

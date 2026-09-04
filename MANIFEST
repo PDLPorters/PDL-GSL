@@ -1,4 +1,5 @@
 Changes
+gslerr.c
 gslerr.h
 lib/PDL/Demos/GSL_CDF.pm
 lib/PDL/Demos/GSL_RNG.pm

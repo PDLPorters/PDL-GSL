@@ -1,6 +1,10 @@
 use strict;
 use warnings;
 
+{ no warnings 'once'; # pass info back to Makefile.PL
+$PDL::Core::Dev::EXTRAS{$::PDLMOD}{OBJECT} .= " gslerr\$(OBJ_EXT)";
+}
+
 use PDL::Types qw(types ppdefs_all);
 
 pp_bless('PDL::GSL::RNG'); # make the functions generated go into our namespace, and
@@ -435,6 +439,7 @@ pp_addhdr('
 
 #include "gsl/gsl_rng.h"
 #include "gsl/gsl_randist.h"
+#include "gslerr.h"
 ');
 
 use Config;
@@ -1276,7 +1281,6 @@ pp_core_importList(' qw/ zeroes long barf  /');  # import just a named list to o
 pp_export_nothing;  # set to not export anything. (This is a OO package, it doesn't need to export any methods.)
 pp_add_exported(@export_names); # ... except functions suitable for that
 
-pp_add_boot('gsl_set_error_handler_off();
-');
+pp_add_boot("gsl_set_error_handler(pdl_gsl_handler);\n");
 
 pp_done();
