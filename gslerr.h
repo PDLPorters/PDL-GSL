@@ -20,3 +20,15 @@ extern void pdl_gsl_handler(const char * reason,
     if (status != GSL_SUCCESS) \
       return PDL->make_error(PDL_EUSERERROR, "Error in %s: %s%s%s", #x, gsl_strerror(status), comma, reason); \
   }
+
+#define GSLERR2(out,x,y) \
+  { \
+    pdl_gsl_errno = GSL_SUCCESS; \
+    char *reason = "", *comma = ""; \
+    out = x y; \
+    int status = pdl_gsl_errno; \
+    comma = ", "; \
+    reason = pdl_gsl_errstr; \
+    if (status != GSL_SUCCESS) \
+      return PDL->make_error(PDL_EUSERERROR, "Error in %s: %s%s%s", #x, gsl_strerror(status), comma, reason); \
+  }
