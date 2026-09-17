@@ -171,8 +171,7 @@ sub gslinteg_qng{
 }
 EOF
         Code => <<'EOF',
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 set_funname($COMP(function));
 gsl_function F;
@@ -223,8 +222,7 @@ pp_def('gslinteg_qag',
         GenericTypes => ['D'],
         OtherPars => 'SV* function;',
         Code => <<'EOF',
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 {gsl_integration_workspace *w;
 set_funname($COMP(function));
@@ -306,8 +304,7 @@ sub gslinteg_qags{
 }
 EOF
         Code => <<'EOF',
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 {gsl_integration_workspace *w;
 set_funname($COMP(function));
@@ -362,8 +359,7 @@ pp_def('gslinteg_qagp',
 	GenericTypes => ['D'],
 	OtherPars => 'SV* function;',
 	Code => <<'EOF',
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 {gsl_integration_workspace *w;
 set_funname($COMP(function));
@@ -437,8 +433,7 @@ pp_def('gslinteg_qagi',
         GenericTypes => ['D'],
         OtherPars => 'SV* function;',
 	Code => <<'EOF',
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 {gsl_integration_workspace *w;
 set_funname($COMP(function));
@@ -552,8 +547,7 @@ sub gslinteg_qagiu{
 }
 EOF
 	Code =>'
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 {gsl_integration_workspace *w;
 set_funname($COMP(function));
@@ -618,8 +612,7 @@ sub gslinteg_qagil{
 }
 EOF
 	Code =>'
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 {gsl_integration_workspace *w;
 set_funname($COMP(function));
@@ -681,8 +674,7 @@ Example:
   }
 EOF
 	Code =>'
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 {gsl_integration_workspace *w;
 set_funname($COMP(function));
@@ -755,8 +747,7 @@ Example:
   }
 EOF
 	Code => '
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 {gsl_integration_qaws_table * qtab;
 gsl_integration_workspace *w;
@@ -836,8 +827,7 @@ Example:
   }
 EOF
 	Code => '
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 {gsl_integration_qawo_table * qtab;
 gsl_integration_workspace *w;
@@ -919,8 +909,7 @@ Example:
   }
 EOF
 	Code => '
-gsl_error_handler_t * old_handler;
-if ($gslwarn() == 1) { old_handler = gsl_set_error_handler(&my_handler); }
+if ($gslwarn() == 1) { gsl_set_error_handler(&my_handler); }
 else { gsl_set_error_handler_off ();}
 {gsl_integration_qawo_table * qtab;
 gsl_integration_workspace *w;
