@@ -30,3 +30,14 @@ extern void pdl_gsl_handler(const char * reason,
     if (pdl_gsl_errno != GSL_SUCCESS) \
       return PDL->make_error(PDL_EUSERERROR, "Error in %s: %s%s%s", #x, gsl_strerror(pdl_gsl_errno), comma, reason); \
   }
+
+#define GSLERR3_start \
+  { \
+    pdl_gsl_errno = GSL_SUCCESS;
+
+#define GSLERR3_end(x) \
+    char *comma = ", "; \
+    char *reason = pdl_gsl_errstr; \
+    if (pdl_gsl_errno != GSL_SUCCESS) \
+      return PDL->make_error(PDL_EUSERERROR, "Error in %s: %s%s%s", #x, gsl_strerror(pdl_gsl_errno), comma, reason); \
+  }
