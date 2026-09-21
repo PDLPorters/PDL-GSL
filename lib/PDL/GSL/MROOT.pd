@@ -53,8 +53,7 @@ algorithm) and the default for Epsabs is 1e-3.
 EOF
         Code =>'
 set_funname($COMP(function1), $SIZE(n));
-if (fsolver($P(xfree), $SIZE(n),  $epsabs(), $method()) != GSL_SUCCESS)
-  $CROAK("Something is wrong: could not assign fsolver type...\n");
+GSLERR(fsolver,($P(xfree), $SIZE(n),  $epsabs(), $method()))
 ',
         PMCode => <<'EOF',
 sub gslmroot_fsolver {
