@@ -102,8 +102,10 @@ pp_def('pdf_beta',
   Code   => '
 PDL_IF_BAD(if ($ISBAD($x()) || $ISBAD($a()) || $ISBAD($b())) { $SETBAD($p()); continue; },)
 if (!($x()>=0 && $x()<=1)) $CROAK("x out of range [0,1]");
+GSLERR3_start
 double B_1 = 1 / gsl_sf_beta( $a(), $b() );
 $p() = B_1 * pow($x(), $a()-1) * pow(1-$x(), $b()-1);
+GSLERR3_end(gsl_sf_beta)
 ',
   Doc      => '
 =for ref
@@ -155,8 +157,10 @@ PDL_IF_BAD(if ($ISBAD($x()) || $ISBAD($n()) || $ISBAD($p())) {
   $SETBAD( $out() );
   continue;
 },)
+GSLERR3_start
 $GENERIC(out) bc = gsl_sf_choose($n(), $x());
 $out() = bc * pow($p(), $x()) * pow(1-$p(), $n() - $x());
+GSLERR3_end(gsl_sf_choose)
 ',
   Doc      => '
 =for ref
@@ -243,8 +247,10 @@ pp_def('pdf_gamma',
   HandleBad => 1,
   Code   => '
 PDL_IF_BAD(if ($ISBAD($x()) || $ISBAD($a()) || $ISBAD($t())) { $SETBAD( $p() ); continue; },)
+GSLERR3_start
 double g = gsl_sf_gamma( $a() );
 $p() = pow($x(), $a()-1) * exp(-1*$x() / $t()) / (pow($t(), $a()) * g);
+GSLERR3_end(gsl_sf_gamma)
 ',
   Doc      => '
 =for ref
@@ -490,9 +496,11 @@ PDL_IF_BAD(if ( $ISBAD($x()) || $ISBAD($r()) || $ISBAD($p()) ) {
   $SETBAD( $out() );
   continue;
 },)
+  GSLERR3_start
   $GENERIC(out) nbc
     = gsl_sf_gamma($x()+$r()) / (gsl_sf_fact($x()) * gsl_sf_gamma($r()));
   $out() = nbc * pow($p(),$r()) * pow(1-$p(), $x());
+  GSLERR3_end(gsl_sf_gamma)
 ',
   Doc      => '
 =for ref
@@ -586,7 +594,9 @@ if ($x() < 0) {
 }
 else if ($x() < GSL_SF_FACT_NMAX / 2) {
   /* Exact formula */
+  GSLERR3_start
   $p() = exp( -1 * $l()) * pow($l(),$x()) / gsl_sf_fact( (unsigned int) $x() );
+  GSLERR3_end(gsl_sf_fact)
 }
 else {
   /* Use Stirling's approximation. See
@@ -641,7 +651,9 @@ pp_def('pmf_poisson_factorial',
   Code   => q{
 PDL_IF_BAD(if ($ISBAD($x()) || $ISBAD($l())) { $SETBAD($p()); continue; },)
 if ($x() < GSL_SF_FACT_NMAX) {
+  GSLERR3_start
   $p() = exp( -1 * $l()) * pow($l(),$x()) / gsl_sf_fact( $x() );
+  GSLERR3_end(gsl_sf_fact)
 } else {
   /* bail out */
   $p() = 0;
