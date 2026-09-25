@@ -69,6 +69,9 @@ pp-*.c
 *-pp-*.c
 *-pp-*.h
 
+lib/PDL/GSL/Bspline.c
+lib/PDL/GSL/Bspline.pm
+lib/PDL/GSL/Bspline.xs
 lib/PDL/GSL/CDF.c
 lib/PDL/GSL/CDF.pm
 lib/PDL/GSL/CDF.xs
