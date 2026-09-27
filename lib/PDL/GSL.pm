@@ -16,6 +16,8 @@ following packages:
 
 =over
 
+=item L<PDL::GSL::Bspline>
+
 =item L<PDL::GSL::CDF>
 
 =item L<PDL::GSL::DIFF>
