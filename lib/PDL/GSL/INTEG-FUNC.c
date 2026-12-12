@@ -28,7 +28,7 @@ void my_handler (const char * reason,
 }
 
 double FUNC(double x,void * p){
-
+  dTHX;
   SV* funname;
 
   int count;
