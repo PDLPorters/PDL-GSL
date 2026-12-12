@@ -67,6 +67,7 @@ nytprof*
 
 pp-*.c
 *-pp-*.c
+*-pp-*.h
 
 lib/PDL/GSL/CDF.c
 lib/PDL/GSL/CDF.pm
